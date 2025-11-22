@@ -1,0 +1,123 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Border vs Outline — Comparison Table</title>
+  <style>
+    :root{
+      --accent-border: #e60fbb;
+      --accent-outline: #1cc272;
+      --cell-padding: 14px 18px;
+    }
+
+    body{
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:#f7fafc;
+      color:#0f172a;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      margin:0;
+      padding:24px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:900px;
+      background:white;
+      border-radius:12px;
+      box-shadow:0 8px 30px rgba(15,23,42,0.08);
+      padding:20px;
+    }
+
+    h1{
+      margin:0 0 14px 0;
+      font-size:18px;
+    }
+
+    table.compare {
+      width:100%;
+      border-collapse: separate; 
+      border-spacing:12px; 
+      table-layout:fixed;
+    }
+
+    table.compare thead th{
+      text-align:left;
+      font-weight:600;
+      padding:8px 12px;
+      background:transparent;
+      font-size:14px;
+    }
+    table.compare td {
+      background:#fff;
+      padding:var(--cell-padding);
+      vertical-align:middle;
+      border-radius:10px; 
+      word-wrap:break-word;
+      font-size:14px;
+    }
+
+    table.compare td.col-border {
+      border:4px solid var(--accent-border);
+      border-radius:10px;
+      box-shadow: inset 0 -1px 0 rgba(11,118,246,0.06);
+    }
+
+    table.compare td.col-outline {
+      outline:4px solid var(--accent-outline);
+      outline-offset:4px;
+    border-radius:10px; 
+      border:1px solid rgba(0,0,0,0.04);
+    }
+
+    .note{
+      margin-top:12px;
+      font-size:13px;
+      color:#374151;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1 style="text-align: center;">Border vs Outline </h1>
+
+    <table class="compare" aria-describedby="table-note">
+      <thead>
+        <tr>
+          <th>Border</th>
+          <th>Outline</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-border">Part of  box model</td>
+          <td class="col-outline">Not part of box model</td>
+        </tr>
+
+        <tr>
+          <td class="col-border">Affects layout size (takes up space)</td>
+          <td class="col-outline">Does <strong>NOT</strong> affect layout size</td>
+        </tr>
+
+        <tr>
+          <td class="col-border">Can be applied on each side (top/right/bottom/left)</td>
+          <td class="col-outline">Applied around the element (no per-side outline)</td>
+        </tr>
+
+        <tr>
+          <td class="col-border">Can have radius — border-radius rounds the border</td>
+          <td class="col-outline">Cannot have radius — outline stays rectangular (ignores border-radius)</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</body>
+</html>
+
+
+    </body>
+</html>
